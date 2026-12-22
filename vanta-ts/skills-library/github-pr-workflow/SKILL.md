@@ -20,17 +20,15 @@ if command -v gh &>/dev/null && gh auth status &>/dev/null; then
   AUTH="gh"
 else
   AUTH="git"
-  # Ensure we have a token for API calls
-  if [ -z "$GITHUB_TOKEN" ]; then
-    if [ -f ~/.vanta/.env ] && grep -q "^GITHUB_TOKEN=" ~/.vanta/.env; then
-      GITHUB_TOKEN=$(grep "^GITHUB_TOKEN=" ~/.vanta/.env | head -1 | cut -d= -f2 | tr -d '\n\r')
-    elif grep -q "github.com" ~/.git-credentials 2>/dev/null; then
-      GITHUB_TOKEN=$(grep "github.com" ~/.git-credentials 2>/dev/null | head -1 | sed 's|https://[^:]*:\([^@]*\)@.*|\1|')
-    fi
+  # Local Git uses its configured credential helper. API calls need an authorized token.
+  if [ -z "${GITHUB_TOKEN:-}" ]; then
+    echo "GitHub API unavailable. Use local Git until authentication is configured." >&2
   fi
 fi
 echo "Using: $AUTH"
 ```
+
+Skip API steps if neither authenticated `gh` nor a session-provided token is available. Never search another project’s files for credentials.
 
 ### Extracting Owner/Repo from the Git Remote
 

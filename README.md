@@ -340,3 +340,9 @@ Issues and PRs welcome — see **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup,
 ## License
 
 [MIT](LICENSE) © Jason Poindexter.
+
+## Reusing bundled skills
+
+The [workflow library](vanta-ts/skills-library) describes the task and checks independently of any one project. Treat delegation examples as pseudocode and use supported tools within the current session’s permissions. For native batch execution, see `vanta batch --help`. Confirm the base branch, test commands and publication scope before opening pull requests.
+
+Use the current repository’s Git authentication and approval boundaries. The [GitHub workflow](vanta-ts/skills-library/github-pr-workflow/SKILL.md) no longer looks for credentials in other projects. Existing installed copies are preserved by the default library installer.

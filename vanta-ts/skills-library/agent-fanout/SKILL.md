@@ -8,7 +8,7 @@ tags: [agents, delegate, subagents, parallel, fan-out, overnight, routing]
 
 # Agent Fan-out
 
-"Ask Claude to use a bunch of sub-agents." Boris runs hundreds per session, thousands overnight. In Vanta this is the **`delegate`** tool — each call spawns a scoped worker that runs its own loop (same tools, minus `delegate`) and returns only its result, so your context stays clean.
+"Ask Claude to use a bunch of sub-agents." Boris runs hundreds per session, thousands overnight. Treat the calls below as pseudocode. Map them to supported tools only when delegation is authorized.
 
 ## When to use
 
@@ -28,11 +28,11 @@ delegate goal:"Audit <repo>/src for files >300 lines and fns >50"
 
 **One agent per repo** — fan the same job across repos (one `delegate` call each):
 ```
-delegate x4, one per repo (indx, brutal, hashmark, prova):
+delegate x4, one per repo (client, server, docs, shared):
   "find dead code + unused exports -> delete-list with file:line + why. No edits."
 ```
 
-**Cross-discipline routing** — set the discipline in each worker's goal (Vanta has no named agent-type registry; the discipline lives in the prompt):
+**Cross-discipline routing** — set the discipline in each worker's goal:
 ```
 delegate -> goal:"As a UI reviewer, critique hierarchy + spacing of <page>"
 delegate -> goal:"As a security reviewer, check the form handler in <file>"
@@ -46,8 +46,8 @@ One report each; you merge.
 
 - Each worker returns **proof** — a diff, a test result, a file:line list. "Done" is not proof.
 - Default workers to **read-only / no-push**; the parent applies changes after review unless the task is explicitly safe.
-- Independent only — Vanta's `delegate` workers **share the working tree**, so if two would touch the same files, run them sequentially, not concurrently.
+- Independent only — workers may **share the working tree**, so if two would touch the same files, run them sequentially, not concurrently.
 
 ## Attribution
 
-Adapted from Boris Cherny, *Why Coding Is Solved* (Anthropic, 07:43-09:56), §3 "Agents", via the build-catalog extraction. Mapped to Vanta's `delegate` tool.
+Adapted from Boris Cherny, *Why Coding Is Solved* (Anthropic, 07:43-09:56), §3 "Agents", via the build-catalog extraction.
