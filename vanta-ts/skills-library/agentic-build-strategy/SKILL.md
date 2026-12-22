@@ -18,7 +18,7 @@ Not a procedure — the **judgment layer** that decides *what* to point loops, a
 - **Build something people love.** Model vs product is roughly 50/50; "the little details" for all-day use decide love. Obsess one flow's details before adding the second feature.
 - **Domain > coding.** "The best person to write accounting software is a great accountant. Coding is the easy part." Build where you hold domain depth; let agents handle the code.
 - **Everyone's a generalist.** Solo = be the generalist; route depth to specialist agents (see `agent-fanout`).
-- **Plan one week out.** Each release resets what's possible — short slices, don't architect for a model that doesn't exist yet. (Matches Vanta's anti-drift: ship the slice.)
+- **Plan one week out.** Each release resets what's possible — short slices, don't architect for a model that doesn't exist yet.
 - **On-distribution stack.** Default to boring/common stacks (TS + React) unless you have a reason not to — still a lever on hard tasks.
 
 ## Which moats AI shifts (Seven Powers)

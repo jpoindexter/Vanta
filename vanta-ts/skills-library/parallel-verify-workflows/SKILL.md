@@ -10,6 +10,8 @@ tags: [workflow, compose_workflow, parallel, adversarial-verify, fan-out, synthe
 
 As output volume explodes, **verification becomes the bottleneck**. When you need structured parallelism *with checking* — not just one background agent — use **`compose_workflow`**: typed steps, each spawning sub-agents, aggregated into one result.
 
+The examples use pseudocode. Match step names and budgets to tools the host actually offers. Proceed sequentially if parallel execution is unavailable or unauthorized.
+
 ## When to use
 
 - Fan many agents over a list, then **synthesize** one answer.
@@ -47,4 +49,4 @@ compose_workflow spec:
 
 ## Attribution
 
-Adapted from Boris Cherny, *Why Coding Is Solved* (Anthropic, 14:37, 19:12-20:01), §4 "Workflows", via the build-catalog extraction. Mapped to Vanta's `compose_workflow` tool.
+Adapted from Boris Cherny, *Why Coding Is Solved* (Anthropic, 14:37, 19:12-20:01), §4 "Workflows", via the build-catalog extraction.

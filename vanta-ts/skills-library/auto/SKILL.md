@@ -27,7 +27,3 @@ The best code is the code never written. Before writing any code, stop at the fi
 ## Never cut corners on
 
 Input validation at trust boundaries, error handling that prevents data loss, security, accessibility, and anything explicitly requested. Non-trivial logic leaves **one runnable check** behind — the smallest thing that fails if the logic breaks (an assert or one small test; no frameworks, no fixtures). Trivial one-liners need no test.
-
-## In Vanta specifically
-
-The size gate already enforces the floor mechanically (file ≤300 / fn ≤50 / params ≤4 / cx ≤10, checked on every `write_file`). Auto is the discipline *above* the gate: the gate stops bloat, auto stops the code from being written at all. Toggle it live with `/auto [lite|full|ultra]`; audit a diff for deletable code with `/auto review`.

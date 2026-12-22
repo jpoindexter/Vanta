@@ -14,35 +14,14 @@ worktree; completed workers open a PR; the coordinator reports the PR URLs.
 
 - The work is **parallelizable** — tasks don't depend on each other's output.
 - Each task is **self-contained** enough for one worker to finish + test it.
-- You want **PRs** (external review) rather than a local fleet merge — for a
-  local-merge flow use `vanta fleet` + `vanta fleet accept`.
+- The user authorized parallel workers and wants separate pull requests. If only local work is authorized, keep the results local.
 
 If tasks are sequential or share state, do them in one session instead.
 
 ## How to run
 
-```bash
-vanta batch run \
-  --task "Add input validation to routes/users.ts" \
-  --task "Add input validation to routes/orders.ts" \
-  [--base main]
-```
-
-- Each `--task` becomes one worker in its own worktree under `.vanta/worktrees`.
-- The test gate is automatic: each worker is told to run the suite and fix
-  failures **before finishing** — a worker that can't get tests green is
-  `blocked` and gets **no PR**.
-- For every `done` worker, `batch` pushes the branch and runs `gh pr create`,
-  then prints each PR URL (or the failure reason).
-
-## Requirements (live)
-
-- `gh` CLI authenticated (`gh auth status`) and a GitHub remote — needed only for
-  the PR step; the worker/worktree orchestration runs without it.
-- A configured model backend (workers are real subagents, each kernel-gated).
-
-## Boundary
-
-`batch` is the PR layer over the worker fleet. Splitting a vague description into
-tasks is the operator's job — pass explicit `--task`s. Every worker action is
-gated by the kernel exactly as in a normal session.
+1. Identify the base revision, allowed files and acceptance check for each task. For example, separate validation changes in independent route handlers.
+2. Use the host’s approved batch tool or isolated Git worktrees. Give each worker one branch and one task. Preserve uncommitted changes and follow the project’s branch conventions.
+3. Require a reviewed diff and real test results for each change. Keep failing tasks blocked and report the evidence.
+4. Check for conflicts and run combined checks when tasks affect shared behavior. Push and open a PR only when authorized and the destination is confirmed. Use the repository’s configured Git provider.
+5. Report each task, branch, checks, any blockers and confirmed PR URL. Preserve worktrees with outstanding edits.

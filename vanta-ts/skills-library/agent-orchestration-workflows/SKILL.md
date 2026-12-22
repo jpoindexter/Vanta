@@ -6,7 +6,7 @@ description: "Orchestrate sub-agents (delegate/swarm) to beat agentic laziness, 
 # Agent Orchestration Workflows
 
 Extracted from Anthropic's "A harness for every task: dynamic workflows in Claude Code"
-(Thariq Shihipar & Sid Bidasaria) and mapped to Vanta's `delegate` + `swarm` tools.
+(Thariq Shihipar & Sid Bidasaria).
 
 ## Why orchestrate (the failure modes you are fighting)
 
@@ -17,7 +17,7 @@ tasks. Three named failure modes — watch for them in yourself:
 - **Self-preferential bias** — preferring your own results/findings when asked to verify or judge them.
 - **Goal drift** — losing fidelity to the original objective over many turns, especially after context compaction (edge-case requirements and "don't do X" constraints get summarized away).
 
-The fix: give separate sub-agents their **own clean context window and one focused, isolated goal**, then combine. In Vanta: `delegate` (one scoped subtask, choose provider/model) and `swarm` (parallel fan-out + synthesize).
+The fix: give separate sub-agents their **own clean context window and one focused, isolated goal**, then combine. Use only the host’s authorized delegation tools.
 
 ## When to use — and when NOT to
 
@@ -34,13 +34,9 @@ Use when the task is **large, parallelizable, or needs independent verification*
 
 For sorting/ranking many items by a qualitative measure: don't sort 1000 rows in one prompt — run a tournament / pairwise-comparison pipeline or bucket-rank in parallel; the deterministic loop holds the bracket so only the running order stays in context.
 
-## Vanta-specific application
+## Applying the patterns
 
-- Build from `delegate` (scoped subtask, can pick provider/model — route cheap classify work to local Ollama, hard judging to a stronger model) and `swarm` (parallel + synthesize).
-- Pair with **`/goal`** (a hard completion requirement — kills agentic laziness) and a repeat trigger for recurring work (triage, research, verification).
-- Quarantine pattern: agents that read untrusted public content must not take high-privilege actions — those go to a separate acting agent. (Vanta's kernel `assess()` is the backstop, but separate the roles too.)
-- This is the seed of the roadmap `WORKFLOWS` item: Vanta writing its own JS orchestration harness on the fly. Until that ships, apply these patterns manually via `delegate`/`swarm`.
-- Self-improvement tie-in: "mine recent sessions for corrections you keep making → distil into rules/skills" is exactly Vanta's background-review loop (B3/B4) — orchestration is how you do it at scale.
+Use the current host’s supported mechanisms and respect task permissions and cost limits. When delegation is unavailable or unauthorized, run the checks sequentially. Separate reading untrusted content from privileged actions. Keep project-specific tools and recurring schedules in the project’s own instructions.
 
 ## Checklist before orchestrating
 
